@@ -1,0 +1,70 @@
+@model ConsultaCEP.Models.EnderecoModel
+
+<h2>Consulta de CEP</h2>
+
+<form asp-action="Resultado" method="post">
+
+    <label>Nome:</label>
+    <input asp-for="Nome" />
+
+    <br /><br />
+
+    <label>CEP:</label>
+    <input asp-for="Cep" id="cep"/>
+
+    <button type="button" id="buscarCep">
+        Buscar CEP
+    </button>
+
+    <br /><br />
+
+    <label>Logradouro:</label>
+    <input asp-for="Logradouro" id="logradouro"/>
+
+    <br /><br />
+
+    <label>Bairro:</label>
+    <input asp-for="Bairro" id="bairro"/>
+
+    <br /><br />
+
+    <label>Cidade:</label>
+    <input asp-for="Cidade" id="cidade"/>
+
+    <br /><br />
+
+    <label>UF:</label>
+    <input asp-for="Uf" id="uf"/>
+
+    <br /><br />
+
+    <button type="submit">
+        Enviar
+    </button>
+
+</form>
+
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+
+<script>
+
+$("#buscarCep").click(function () {
+
+    var cep = $("#cep").val();
+
+    $.ajax({
+        url: "https://viacep.com.br/ws/" + cep + "/json/",
+        type: "GET",
+        success: function (dados) {
+
+            $("#logradouro").val(dados.logradouro);
+            $("#bairro").val(dados.bairro);
+            $("#cidade").val(dados.localidade);
+            $("#uf").val(dados.uf);
+
+        }
+    });
+
+});
+
+</script>
